@@ -4,7 +4,7 @@ public class PaketKhusus extends PaketMakanan {
     private String jenisKebutuhan;
     private double biayaKemasanSteril;
 
-    public PaketKhusus(String kodePaket, String namaPaket, String menuUtama, int stokPorsi, 
+    public PaketKhusus(String kodePaket, String namaPaket, String menuUtama, int stokPorsi,
                        double hargaDasar, String jenisKebutuhan, double biayaKemasanSteril) {
         super(kodePaket, namaPaket, menuUtama, stokPorsi, hargaDasar);
         this.jenisKebutuhan = jenisKebutuhan;
@@ -16,11 +16,9 @@ public class PaketKhusus extends PaketMakanan {
         return (hargaDasar + biayaKemasanSteril) * jumlahPorsi;
     }
 
-    @Override
-    public String getKategoriPaket() {
-        return "Khusus - " + jenisKebutuhan;
-    }
-
-    public String getJenisKebutuhan() { return jenisKebutuhan; }
-    public double getBiayaKemasanSteril() { return biayaKemasanSteril; }
+    @Override public String getKategoriPaket() { return "Khusus - " + jenisKebutuhan; }
+    @Override public String getTipePaket() { return "KHUSUS"; }
+    @Override public String getDetailSpesifik() { return jenisKebutuhan; }
+    @Override public boolean isBonusSusu() { return false; }
+    @Override public double getBiayaTambahan() { return biayaKemasanSteril; }
 }
